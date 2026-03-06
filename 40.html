@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 40 · Gastric & Duodenal Disorders</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #7e5639, #5e3f2b);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            background: #f9efe5;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 40px rgba(100, 60, 30, 0.5);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #b27c4a, #885f35);
+            color: white;
+            padding: 20px 30px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+            border-bottom: 5px solid #f3d2a9;
+            box-shadow: 0 8px 15px #5e3e20;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header h1 {
+            font-size: 1.9rem;
+            margin: 0;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header h1::before {
+            content: "🍽️";
+            font-size: 2.3rem;
+            filter: drop-shadow(0 0 4px #fae0bc);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .counter {
+            background: #89633e;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            min-width: 110px;
+            text-align: center;
+            backdrop-filter: blur(3px);
+            border: 2px solid #f7dcb9;
+            color: #fff6e6;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: #ecdccb;
+            flex-shrink: 0;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #cf9f6a, #b27e4c);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 12px #dcb185;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 30px;
+            background: #f4e5d6;
+        }
+
+        .question-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            background: white;
+            border-radius: 32px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(150, 90, 40, 0.2);
+            border: 2px solid #f0d5b8;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .question-number {
+            background: linear-gradient(145deg, #b9854c, #97693d);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            border: 3px solid #f8deb9;
+            box-shadow: 0 7px 0 #6e4d2c;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #604126;
+            flex-grow: 1;
+            font-weight: 600;
+            padding-right: 15px;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            padding: 20px 22px;
+            border: 3px solid #f7e1ca;
+            border-radius: 22px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.15rem;
+            box-shadow: 0 5px 12px rgba(130, 80, 40, 0.08);
+        }
+
+        .option:hover {
+            background: #fff5e9;
+            border-color: #c79862;
+            transform: translateY(-3px);
+            box-shadow: 0 18px 25px rgba(190, 120, 60, 0.15);
+        }
+
+        .option-letter {
+            background: linear-gradient(145deg, #b37a40, #8b5b30);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            font-size: 1.3rem;
+            border: 2px solid #fbdfc0;
+        }
+
+        .option.correct {
+            background: linear-gradient(145deg, #c6e6d4, #b2dec6);
+            border-color: #2b7a56;
+            color: #1b4f32;
+        }
+        .option.correct .option-letter {
+            background: #1f7a51;
+            border-color: #b7f0d4;
+        }
+
+        .option.incorrect {
+            background: linear-gradient(145deg, #fad7d2, #fecbc3);
+            border-color: #b14242;
+            color: #631e1e;
+        }
+        .option.incorrect .option-letter {
+            background: #b84545;
+            border-color: #f5b7b7;
+        }
+
+        .feedback-area {
+            flex-shrink: 0;
+        }
+
+        .feedback {
+            padding: 25px;
+            border-radius: 20px;
+            display: none;
+            align-items: center;
+            gap: 20px;
+            font-weight: 700;
+            font-size: 1.25rem;
+            animation: slideIn 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .feedback.correct {
+            background: linear-gradient(145deg, #daf0da, #c8e6c8);
+            border: 3px solid #2e7d5a;
+            color: #1b4d2b;
+            display: flex;
+        }
+
+        .feedback.incorrect {
+            background: linear-gradient(145deg, #ffdedb, #fecbc7);
+            border: 3px solid #bb3b3b;
+            color: #632020;
+            display: flex;
+        }
+
+        .feedback-icon {
+            font-size: 2rem;
+        }
+
+        .rationale {
+            background: linear-gradient(145deg, #fcf1e3, #fae6d3);
+            border: 3px solid #b8824b;
+            border-radius: 20px;
+            padding: 25px;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+        .rationale.show {
+            display: block;
+        }
+        .rationale h4 {
+            color: #9f6c39;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+        }
+        .rationale p {
+            color: #714d28;
+            line-height: 1.7;
+            font-size: 1.1rem;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 35px;
+            background: #eedbc9;
+            border-top: 3px solid #e1c6ab;
+            flex-shrink: 0;
+            height: 85px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 16px 42px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+            box-shadow: 0 6px 0 #785530;
+        }
+
+        .btn-primary {
+            background: linear-gradient(145deg, #b7824e, #95693d);
+            color: white;
+            border: 2px solid #f7dbbc;
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #5f442b, 0 8px 20px #b78751;
+        }
+        .btn-secondary {
+            background: linear-gradient(145deg, #9e7a5b, #7a5d42);
+            color: white;
+            border: 2px solid #f2d9bf;
+        }
+        .btn-secondary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 0 #4f3b29, 0 8px 20px #9e7e5f;
+        }
+        .btn-cancel {
+            background: linear-gradient(145deg, #c27f7f, #aa4a4a);
+            color: white;
+            display: none;
+            border: 2px solid #f3baba;
+        }
+        .btn-cancel:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 0 #632d2d;
+        }
+        .btn-cancel.show {
+            display: flex;
+        }
+
+        .btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 4px 0 #665037;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 700px) {
+            .question-text { font-size: 1.2rem; }
+            .option { font-size: 1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="header-content">
+            <h1>Chapter 40: Gastric & Duodenal Disorders</h1>
+            <div class="subtitle">35 questions · peptic ulcer · gastritis · gastric cancer · dumping syndrome</div>
+        </div>
+        <div class="counter" id="counter">1/35</div>
+    </div>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="main-content">
+        <div class="question-area">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="question"></div>
+            </div>
+            
+            <div class="options-container" id="options"></div>
+        </div>
+        
+        <div class="feedback-area">
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>🍽️ GI RATIONALE:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">⬅️ PREV</button>
+        <div class="nav-buttons">
+            <button class="btn btn-cancel" id="cancelBtn" onclick="cancelSelection()">✖️ CANCEL</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">NEXT ➡️</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----- Chapter 40 exact questions (35 items) -----
+    const questions = [
+        { //1
+            id: 1,
+            question: "A nurse is caring for a client who just has been diagnosed with a peptic ulcer. When teaching the client about his new diagnosis, how should the nurse best describe it?",
+            options: [
+                "A. Inflammation of the lining of the stomach",
+                "B. Erosion of the lining of the stomach or intestine",
+                "C. Bleeding from the mucosa in the stomach",
+                "D. Viral invasion of the stomach wall"
+            ],
+            correct: 1, // B
+            rationale: "Peptic ulcer = erosion of lining of stomach/intestine. (PTS:1 REF:p.1270)"
+        },
+        { //2
+            id: 2,
+            question: "A nurse is admitting a client diagnosed with late-stage gastric cancer. The client's family is distraught and angry that the client was not diagnosed earlier in the course of her disease. What factor most likely contributed to the client's late diagnosis?",
+            options: [
+                "A. Gastric cancer does not cause signs or symptoms until metastasis has occurred.",
+                "B. Adherence to screening recommendations for gastric cancer is exceptionally low.",
+                "C. Early symptoms of gastric cancer are usually attributed to constipation.",
+                "D. The early symptoms of gastric cancer are usually not alarming or highly unusual."
+            ],
+            correct: 3, // D
+            rationale: "Early gastric cancer symptoms resemble benign ulcers, not alarming. (PTS:1 REF:p.1278)"
+        },
+        { //3
+            id: 3,
+            question: "A nurse is preparing to discharge a client after recovery from gastric surgery. What is an appropriate discharge outcome for this client?",
+            options: [
+                "A. Bowel movements maintain a loose consistency.",
+                "B. Three large meals per day are tolerated.",
+                "C. Weight is maintained or gained.",
+                "D. High calcium diet is consumed."
+            ],
+            correct: 2, // C
+            rationale: "Goal: maintain/gain weight; 6 small meals; avoid loose stools (dumping). (PTS:1 REF:p.1277)"
+        },
+        { //4
+            id: 4,
+            question: "A nurse is completing a health history on a client whose diagnosis is chronic gastritis. Which of the data should the nurse consider most significantly related to the etiology of the client's health problem?",
+            options: [
+                "A. Consumes one or more protein drinks daily.",
+                "B. Takes over-the-counter antacids frequently throughout the day.",
+                "C. Smokes one pack of cigarettes daily.",
+                "D. Reports a history of social drinking on a weekly basis."
+            ],
+            correct: 2, // C
+            rationale: "Nicotine reduces pancreatic bicarbonate, inhibits neutralization of gastric acid. (PTS:1 REF:p.1273)"
+        },
+        { //5
+            id: 5,
+            question: "A community health nurse is preparing for an initial home visit to a client discharged following a total gastrectomy for treatment of gastric cancer. What would the nurse anticipate that the plan of care is most likely to include?",
+            options: [
+                "A. Enteral feeding via gastrostomy tube (G tube)",
+                "B. Gastrointestinal decompression by nasogastric tube",
+                "C. Periodic assessment for esophageal distension",
+                "D. Administration of injections of vitamin B12"
+            ],
+            correct: 3, // D
+            rationale: "Post gastrectomy, vitamin B12 injections needed lifelong (intrinsic factor lost). (PTS:1 REF:p.1270)"
+        },
+        { //6
+            id: 6,
+            question: "A nurse is assessing a client who has peptic ulcer disease. The client requests more information about the typical causes of Helicobacter pylori infection. What would it be appropriate for the nurse to instruct the client?",
+            options: [
+                "A. Most affected clients acquired the infection during international travel.",
+                "B. Infection typically occurs due to ingestion of contaminated food and water.",
+                "C. Many people possess genetic factors causing a predisposition to H. pylori infection.",
+                "D. The H. pylori microorganism is endemic in warm, moist climates."
+            ],
+            correct: 1, // B
+            rationale: "H. pylori acquired through ingestion of contaminated food/water. (PTS:1 REF:p.1271)"
+        },
+        { //7
+            id: 7,
+            question: "A client who experienced a large upper gastrointestinal (GI) bleed due to gastritis has had the bleeding controlled and is now stable. For the next several hours, the nurse caring for this client should assess for what signs and symptoms of recurrence?",
+            options: [
+                "A. Tachycardia, hypotension, and tachypnea",
+                "B. Tarry, foul-smelling stools",
+                "C. Diaphoresis and sudden onset of abdominal pain",
+                "D. Sudden thirst, unrelieved by oral fluid administration"
+            ],
+            correct: 0, // A
+            rationale: "Signs of recurrent bleeding: tachycardia, hypotension, tachypnea. (PTS:1 REF:p.1276)"
+        },
+        { //8
+            id: 8,
+            question: "A client presents to the clinic reporting vomiting and burning in the mid-epigastria. The nurse knows that in the process of confirming peptic ulcer disease, the health care provider is likely to order a diagnostic test to detect the presence of what?",
+            options: [
+                "A. Infection with Helicobacter pylori",
+                "B. Excessive stomach acid secretion",
+                "C. An incompetent pyloric sphincter",
+                "D. A metabolic acid–base imbalance"
+            ],
+            correct: 0, // A
+            rationale: "Test for H. pylori (endoscopy + biopsy, rapid urease). (PTS:1 REF:p.1278)"
+        },
+        { //9
+            id: 9,
+            question: "A client with a peptic ulcer disease has had metronidazole added to their current medication regimen. What health education related to this medication should the nurse provide?",
+            options: [
+                "A. Take the medication on an empty stomach.",
+                "B. Take up to one extra dose per day if stomach pain persists.",
+                "C. Take at bedtime to mitigate the effects of drowsiness.",
+                "D. Avoid drinking alcohol while taking the drug."
+            ],
+            correct: 3, // D
+            rationale: "Avoid alcohol with metronidazole; take with food. (PTS:1 REF:p.1269)"
+        },
+        { //10
+            id: 10,
+            question: "A client was treated in the emergency department and critical care unit after ingesting bleach. What possible complication of the resulting gastritis should the nurse recognize?",
+            options: [
+                "A. Esophageal or pyloric obstruction related to scarring",
+                "B. Uncontrolled proliferation of H. pylori",
+                "C. Gastric hyperacidity related to excessive gastrin secretion",
+                "D. Chronic referred pain in the lower abdomen"
+            ],
+            correct: 0, // A
+            rationale: "Ingestion of corrosive → scarring → pyloric stenosis/obstruction. (PTS:1 REF:p.1272)"
+        },
+        { //11
+            id: 11,
+            question: "A client who underwent a gastric resection 3 weeks ago is having their diet progressed on a daily basis. Following the latest meal, the client reports dizziness and palpitations. Inspection reveals that the client is diaphoretic. What is the nurse's best action?",
+            options: [
+                "A. Insert a nasogastric tube promptly.",
+                "B. Reposition the client supine.",
+                "C. Monitor the client closely for further signs of dumping syndrome.",
+                "D. Assess the client for signs and symptoms of aspiration."
+            ],
+            correct: 2, // C
+            rationale: "Symptoms suggest dumping syndrome; monitor. (PTS:1 REF:p.1279)"
+        },
+        { //12
+            id: 12,
+            question: "A client is receiving education about an upcoming Billroth I procedure (gastroduodenostomy). This client should be informed that the client may experience which of the following adverse effects associated with this procedure?",
+            options: [
+                "A. Persistent feelings of hunger and thirst",
+                "B. Constipation or bowel incontinence",
+                "C. Diarrhea and feelings of fullness",
+                "D. Gastric reflux and belching"
+            ],
+            correct: 2, // C
+            rationale: "Billroth I may cause fullness, dumping syndrome, diarrhea. (PTS:1 REF:p.1274)"
+        },
+        { //13
+            id: 13,
+            question: "A nurse is providing client education for a client with peptic ulcer disease secondary to chronic nonsteroidal anti-inflammatory drug (NSAID) use. The client has recently been prescribed misoprostol. What would the nurse be most accurate in informing the client about the drug?",
+            options: [
+                "A. It reduces the stomach's volume of hydrochloric acid",
+                "B. It increases the speed of gastric emptying",
+                "C. It protects the stomach's lining",
+                "D. It increases lower esophageal sphincter pressure"
+            ],
+            correct: 2, // C
+            rationale: "Misoprostol (prostaglandin analog) protects gastric mucosa. (PTS:1 REF:p.1269)"
+        },
+        { //14
+            id: 14,
+            question: "A nurse is providing anticipatory guidance to a client who is preparing for a total gastrectomy. The nurse learns that the client is anxious about numerous aspects of the surgery. What intervention is most appropriate to alleviate the client's anxiety?",
+            options: [
+                "A. Emphasize the fact that gastric surgery has a low risk of complications.",
+                "B. Encourage the client to focus on the benefits of the surgery.",
+                "C. Facilitate the client's contact with support services.",
+                "D. Obtain an order for a PRN benzodiazepine."
+            ],
+            correct: 2, // C
+            rationale: "Support services (clergy, social work, psych) preferable to meds. (PTS:1 REF:p.1281)"
+        },
+        { //15
+            id: 15,
+            question: "A client has just been diagnosed with acute gastritis after presenting in distress to the emergency department with abdominal symptoms. What would be the nursing care most needed by the client at this time?",
+            options: [
+                "A. Teaching the client about necessary nutritional modification",
+                "B. Helping the client weigh treatment options",
+                "C. Teaching the client about the etiology of gastritis",
+                "D. Providing the client with physical and emotional support"
+            ],
+            correct: 3, // D
+            rationale: "Acute gastritis: physical/emotional support, symptom management. (PTS:1 REF:p.1268)"
+        },
+        { //16
+            id: 16,
+            question: "A client is recovering in the hospital following gastrectomy. The nurse notes that the client has become increasingly difficult to engage and has had several angry outbursts at staff members in recent days. The nurse's attempts at therapeutic dialogue have been rebuffed. What is the nurse's most appropriate action?",
+            options: [
+                "A. Ask the client's primary provider to liaise between the nurse and the client.",
+                "B. Delegate care of the client to a colleague.",
+                "C. Limit contact with the client in order to provide privacy.",
+                "D. Make appropriate referrals to services that provide psychosocial support."
+            ],
+            correct: 3, // D
+            rationale: "Refer to psychosocial support services (clergy, psych, social work). (PTS:1 REF:p.1283)"
+        },
+        { //17
+            id: 17,
+            question: "A client has been admitted to the hospital after diagnostic imaging revealed the presence of a gastric outlet obstruction (GOO). What is the nurse's priority intervention?",
+            options: [
+                "A. Administration of antiemetics",
+                "B. Insertion of an NG tube for decompression",
+                "C. Infusion of hypotonic IV solution",
+                "D. Administration of proton pump inhibitors as prescribed"
+            ],
+            correct: 1, // B
+            rationale: "Priority: NG tube decompression. (PTS:1 REF:p.1277)"
+        },
+        { //18
+            id: 18,
+            question: "Diagnostic imaging and physical assessment have revealed that a client with peptic ulcer disease has suffered a perforated ulcer. The nurse recognizes that emergency interventions must be performed as soon as possible in order to prevent the development of what complication?",
+            options: [
+                "A. Peritonitis",
+                "B. Gastritis",
+                "C. Gastroesophageal reflux",
+                "D. Acute pancreatitis"
+            ],
+            correct: 0, // A
+            rationale: "Perforation → chemical then bacterial peritonitis. (PTS:1 REF:p.1277)"
+        },
+        { //19
+            id: 19,
+            question: "A client has been prescribed cimetidine for the treatment of peptic ulcer disease. When providing relevant health education for this client, the nurse should ensure the client is aware of what potential outcome?",
+            options: [
+                "A. Bowel incontinence",
+                "B. Drug-drug interactions",
+                "C. Abdominal pain",
+                "D. Heat intolerance"
+            ],
+            correct: 1, // B
+            rationale: "Cimetidine has many drug-drug interactions. (PTS:1 REF:p.1269)"
+        },
+        { //20
+            id: 20,
+            question: "A client has recently received a diagnosis of gastric cancer; the nurse is aware of the importance of assessing the client's level of anxiety. Which of the following actions is most likely to accomplish this?",
+            options: [
+                "A. The nurse gauges the client's response to hypothetical outcomes.",
+                "B. The client is encouraged to express fears openly.",
+                "C. The nurse provides detailed and accurate information about the disease.",
+                "D. The nurse closely observes the client's body language."
+            ],
+            correct: 1, // B
+            rationale: "Encourage open expression of fears to assess anxiety. (PTS:1 REF:p.1283)"
+        },
+        { //21
+            id: 21,
+            question: "A nurse is caring for a client who has a diagnosis of GI bleed. During shift assessment, the nurse finds the client to be tachycardic and hypotensive, and the client has an episode of hematemesis while the nurse is in the room. In addition to monitoring the client's vital signs and level of conscious, what would be a priority nursing action for this client?",
+            options: [
+                "A. Place the client in a prone position.",
+                "B. Provide the client with ice water to slow any GI bleeding.",
+                "C. Prepare for the insertion of an NG tube.",
+                "D. Notify the health care provider."
+            ],
+            correct: 3, // D
+            rationale: "Notify provider immediately; signs of hemorrhagic gastritis. (PTS:1 REF:p.1270)"
+        },
+        { //22
+            id: 22,
+            question: "A nurse is caring for a client hospitalized with an exacerbation of chronic gastritis. What health promotion topic should the nurse emphasize?",
+            options: [
+                "A. Strategies for maintaining an alkaline gastric environment",
+                "B. Safe technique for self-suctioning",
+                "C. Techniques for positioning correctly to promote gastric healing",
+                "D. Strategies for avoiding irritating foods and beverages"
+            ],
+            correct: 3, // D
+            rationale: "Avoid irritating foods/beverages; correct use of medications. (PTS:1 REF:p.1277)"
+        },
+        { //23
+            id: 23,
+            question: "A client with gastritis required hospital treatment for an exacerbation of symptoms and receives a subsequent diagnosis of pernicious anemia due to malabsorption. When planning the client's continuing care in the home setting, what assessment question is most relevant?",
+            options: [
+                "A. 'Does anyone in your family have experience at giving injections?'",
+                "B. 'Are you going to be anywhere with strong sunlight in the next few months?'",
+                "C. 'Are you aware of your blood type?'",
+                "D. 'Do any of your family members have training in first aid?'"
+            ],
+            correct: 0, // A
+            rationale: "Vitamin B12 injections needed lifelong; ask about injection assistance. (PTS:1 REF:p.1270)"
+        },
+        { //24
+            id: 24,
+            question: "A client comes to the clinic reporting pain in the epigastric region. What statement by the client is specific to the presence of a duodenal ulcer?",
+            options: [
+                "A. 'My pain resolves when I have something to eat.'",
+                "B. 'The pain begins right after I eat.'",
+                "C. 'I know that my father and my grandfather both had ulcers.'",
+                "D. 'I seem to have bowel movements more often than I usually do.'"
+            ],
+            correct: 0, // A
+            rationale: "Duodenal ulcer pain relieved by eating. (PTS:1 REF:p.1272)"
+        },
+        { //25
+            id: 25,
+            question: "The nurse is admitting a client whose medication regimen includes regular injections of vitamin B12. The nurse should question the client about a history of:",
+            options: [
+                "A. total gastrectomy.",
+                "B. bariatric surgery.",
+                "C. diverticulitis.",
+                "D. gastroesophageal reflux disease (GERD)."
+            ],
+            correct: 0, // A
+            rationale: "Total gastrectomy → loss of intrinsic factor → B12 injections needed. (PTS:1 REF:p.1278)"
+        },
+        { //26
+            id: 26,
+            question: "A client has experienced symptoms of dumping syndrome following gastric surgery. To what physiologic phenomenon does the nurse attribute this syndrome?",
+            options: [
+                "A. Irritation of the phrenic nerve due to diaphragmatic pressure",
+                "B. Chronic malabsorption of iron and vitamins A and C",
+                "C. Reflux of bile into the distal esophagus",
+                "D. Influx of extracellular fluid into the small intestine"
+            ],
+            correct: 3, // D
+            rationale: "Hypertonic food draws fluid into intestine → rapid symptoms. (PTS:1 REF:p.1279)"
+        },
+        { //27
+            id: 27,
+            question: "The nurse is providing care for a client who has recently been diagnosed with chronic gastritis. What health practice should the nurse address when teaching the client to limit exacerbations of the disease?",
+            options: [
+                "A. Performing 15 minutes of physical activity at least three times per week",
+                "B. Avoiding taking aspirin to treat pain or fever",
+                "C. Taking multivitamins as prescribed and eating organic foods whenever possible",
+                "D. Maintaining a healthy body weight"
+            ],
+            correct: 1, // B
+            rationale: "Aspirin/NSAIDs irritate gastric mucosa; avoid them. (PTS:1 REF:p.1267)"
+        },
+        { //28
+            id: 28,
+            question: "A client has just been diagnosed with acute gastritis after presenting in distress to the emergency department with abdominal symptoms. Which of the following actions should the nurse prioritize?",
+            options: [
+                "A. Teaching the client about necessary nutritional modification",
+                "B. Helping the client weigh treatment options",
+                "C. Teaching the client about the etiology of gastritis",
+                "D. Providing the client with physical and emotional support"
+            ],
+            correct: 3, // D
+            rationale: "Priority: physical/emotional support; teaching later. (PTS:1 REF:p.1268)"
+        },
+        { //29
+            id: 29,
+            question: "A client is undergoing diagnostic testing for a tumor of the small intestine. What are the most likely symptoms that prompted the client to first seek care?",
+            options: [
+                "A. Hematemesis and persistent sensation of fullness",
+                "B. Abdominal bloating and recurrent constipation",
+                "C. Intermittent pain and bloody stool",
+                "D. Unexplained bowel incontinence and fatty stools"
+            ],
+            correct: 2, // C
+            rationale: "Small intestine tumors: intermittent pain, occult bleeding. (PTS:1 REF:p.1283)"
+        },
+        { //30
+            id: 30,
+            question: "A client with a history of peptic ulcer disease has presented to the emergency department (ED) in distress. What assessment finding would lead the ED nurse to suspect that the client has a perforated ulcer?",
+            options: [
+                "A. The client has abdominal bloating that developed rapidly.",
+                "B. The client has a rigid, 'board-like' abdomen that is tender.",
+                "C. The client is experiencing intense lower right quadrant pain.",
+                "D. The client is experiencing dizziness and confusion with no apparent hemodynamic changes."
+            ],
+            correct: 1, // B
+            rationale: "Rigid, board-like abdomen suggests perforation. (PTS:1 REF:p.1276)"
+        },
+        { //31
+            id: 31,
+            question: "Diagnostic testing of a client with a history of dyspepsia and abdominal pain has resulted in a diagnosis of gastric cancer. The nurse's anticipatory guidance should include what information?",
+            options: [
+                "A. The possibility of surgery, chemotherapy and radiotherapy",
+                "B. The possibility of needing a short-term or long-term colostomy",
+                "C. The benefits of weight loss and exercise as tolerated during recovery",
+                "D. The good prognosis for clients who are treated for gastric cancer"
+            ],
+            correct: 0, // A
+            rationale: "Gastric cancer treatment usually multimodal (surgery, chemo, radiation). (PTS:1 REF:p.1278)"
+        },
+        { //32
+            id: 32,
+            question: "An adult client with a history of dyspepsia has been diagnosed with chronic gastritis. The nurse's health education should include what guidelines? Select all that apply.",
+            options: [
+                "A. Avoid drinking alcohol",
+                "B. Adopt a low-residue diet",
+                "C. Avoid nonsteroidal anti-inflammatories",
+                "D. Take calcium gluconate as prescribed",
+                "E. Prepare for the possibility of surgery"
+            ],
+            correct: [0,2], // A, C
+            rationale: "Avoid alcohol and NSAIDs. (PTS:1 REF:p.1268)"
+        },
+        { //33
+            id: 33,
+            question: "The nurse is providing care for a client whose peptic ulcer disease will be treated with a Billroth I procedure (gastroduodenostomy). Which statement(s) by the client indicates effective knowledge of the procedure? Select all that apply.",
+            options: [
+                "A. 'I will be at risk of developing diarrhea, nausea, and feeling light-headed after eating.'",
+                "B. 'It is likely that I will need to receive nutrition directly into my veins.'",
+                "C. 'One of my nerves, the vagus nerve, may be cut during the surgery.'",
+                "D. 'I can eat a normal diet again after 3 to 5 weeks.'",
+                "E. 'This surgery will remove part of my stomach and colon.'"
+            ],
+            correct: [0,2], // A, C
+            rationale: "Billroth I risk dumping syndrome; may include vagotomy. (PTS:1 REF:p.1279)"
+        },
+        { //34
+            id: 34,
+            question: "A client has come to the clinic reporting pain just above her umbilicus. When assessing the client, the nurse notes Sister Mary Joseph nodules. The nurse should refer the client to the primary provider to be assessed for what health problem?",
+            options: [
+                "A. A GI malignancy",
+                "B. Dumping syndrome",
+                "C. Peptic ulcer disease",
+                "D. Esophageal/gastric obstruction"
+            ],
+            correct: 0, // A
+            rationale: "Sister Mary Joseph nodules = sign of GI malignancy (usually gastric cancer). (PTS:1 REF:p.1278)"
+        },
+        { //35
+            id: 35,
+            question: "A client with gastric cancer has been scheduled for a total gastrectomy. During the preoperative assessment, the client confides in the nurse feeling the surgery will 'mutilate' the client's body. The nurse should plan interventions that address what nursing diagnosis?",
+            options: [
+                "A. Disturbed body image",
+                "B. Deficient knowledge related to the risks of surgery",
+                "C. Anxiety about the surgery",
+                "D. Low self-esteem"
+            ],
+            correct: 0, // A
+            rationale: "Client's word 'mutilate' suggests disturbed body image. (PTS:1 REF:p.1281)"
+        }
+    ];
+
+    // ----- identical navigation/selection logic as template -----
+    let currentQuestion = 0;
+    let selectedOption = null;
+    let answers = Array(questions.length).fill(null);
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        if (!q) return;
+
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = `${progress}%`;
+        document.getElementById('counter').textContent = `${currentQuestion + 1}/${questions.length}`;
+        document.getElementById('questionNumber').textContent = q.id;
+
+        document.getElementById('question').innerHTML = q.question;
+        loadOptions(q);
+
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+
+        document.getElementById('prevBtn').disabled = currentQuestion === 0;
+        const stored = answers[currentQuestion];
+        document.getElementById('nextBtn').disabled = stored === null || stored === undefined;
+        document.getElementById('nextBtn').textContent = currentQuestion >= questions.length - 1 ? 'FINISH ➡️' : 'NEXT ➡️';
+    }
+
+    function loadOptions(q) {
+        const container = document.getElementById('options');
+        container.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const div = document.createElement('div');
+            div.className = 'option';
+            div.innerHTML = `<div class="option-letter">${String.fromCharCode(65 + idx)}</div><div>${opt}</div>`;
+            div.onclick = () => selectOption(idx);
+            container.appendChild(div);
+        });
+
+        const saved = answers[currentQuestion];
+        if (saved !== null && saved !== undefined) {
+            selectOption(saved, true);
+        }
+    }
+
+    function selectOption(index, fromMemory = false) {
+        const q = questions[currentQuestion];
+        if (!fromMemory && selectedOption !== null) return;
+
+        if (!fromMemory) {
+            selectedOption = index;
+            answers[currentQuestion] = index;
+        }
+
+        highlightSelected(index, q);
+        showFeedback(index, q);
+        document.getElementById('nextBtn').disabled = false;
+        document.getElementById('cancelBtn').classList.add('show');
+    }
+
+    function highlightSelected(index, q) {
+        const opts = document.querySelectorAll('.option');
+        opts.forEach((opt, i) => opt.classList.remove('correct', 'incorrect'));
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        if (Array.isArray(q.correct)) {
+            correctIndices.forEach(ci => opts[ci]?.classList.add('correct'));
+            if (!correctIndices.includes(index)) {
+                opts[index]?.classList.add('incorrect');
+            }
+        } else {
+            if (index === q.correct) {
+                opts[index].classList.add('correct');
+            } else {
+                opts[index].classList.add('incorrect');
+                opts[q.correct].classList.add('correct');
+            }
+        }
+    }
+
+    function showFeedback(index, q) {
+        const fb = document.getElementById('feedback');
+        const icon = document.getElementById('feedbackIcon');
+        const text = document.getElementById('feedbackText');
+        const rationaleDiv = document.getElementById('rationale');
+        const rationaleP = document.getElementById('rationaleText');
+
+        const correctIndices = Array.isArray(q.correct) ? q.correct : [q.correct];
+        const isCorrect = correctIndices.includes(index);
+
+        if (isCorrect) {
+            fb.className = 'feedback correct';
+            icon.textContent = '✅';
+            text.textContent = 'CORRECT!';
+        } else {
+            fb.className = 'feedback incorrect';
+            icon.textContent = '❌';
+            const letters = correctIndices.map(c => String.fromCharCode(65 + c)).join(', ');
+            text.textContent = `INCORRECT. Correct answer(s): ${letters}`;
+        }
+
+        fb.style.display = 'flex';
+        rationaleP.innerHTML = q.rationale;
+        rationaleDiv.classList.add('show');
+    }
+
+    function cancelSelection() {
+        const q = questions[currentQuestion];
+        selectedOption = null;
+        answers[currentQuestion] = null;
+        document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct', 'incorrect'));
+        document.getElementById('feedback').style.display = 'none';
+        document.getElementById('rationale').classList.remove('show');
+        document.getElementById('cancelBtn').classList.remove('show');
+        document.getElementById('nextBtn').disabled = true;
+    }
+
+    function nextCard() {
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            selectedOption = null;
+            loadQuestion();
+        } else {
+            currentQuestion = 0;
+            loadQuestion();
+        }
+    }
+
+    function previousCard() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            const q = questions[currentQuestion];
+            selectedOption = answers[currentQuestion];
+            loadQuestion();
+        }
+    }
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key >= '1' && e.key <= '4') selectOption(parseInt(e.key)-1);
+        else if (e.key >= 'a' && e.key <= 'd') selectOption(e.key.charCodeAt(0)-97);
+        else if (e.key >= 'A' && e.key <= 'D') selectOption(e.key.charCodeAt(0)-65);
+        else if (e.key === 'ArrowLeft' && !document.getElementById('prevBtn').disabled) previousCard();
+        else if (e.key === 'ArrowRight' && !document.getElementById('nextBtn').disabled) nextCard();
+        else if (e.key === 'Escape' && document.getElementById('cancelBtn').classList.contains('show')) cancelSelection();
+    });
+
+    loadQuestion();
+</script>
+</body>
+</html>
